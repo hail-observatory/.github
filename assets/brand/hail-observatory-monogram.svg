@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1254 1254" role="img"
+     aria-labelledby="monogram-title monogram-description">
+  <title id="monogram-title">HAIL Observatory folded H monogram</title>
+  <desc id="monogram-description">A purple H formed from two upright folded
+    ribbons, a dark diagonal crossbar and a lavender folded return, with
+    three separated upward-pointing triangles below the right ribbon.</desc>
+
+  <!--
+    Editable reconstruction of the supplied 1254 × 1254 WebP reference.
+    Coordinates use the source-image pixel grid, including its generous
+    margins. Solid sRGB colors approximate sampled interior pixels; slight
+    raster texture and edge antialiasing are intentionally not reproduced.
+
+    Palette:
+      #F9F3EE — warm ivory background
+      #572A89 — purple uprights and three triangles
+      #3A1A59 — dark purple crossbar (front-facing fold)
+      #AE93D7 — lavender return (illuminated fold)
+
+    Shapes use closed paths and opaque fills, with no embedded raster image,
+    fonts, strokes, external resources, filters, or JavaScript.
+  -->
+
+  <!-- Background: remove this rectangle (or set fill="none") for transparency. -->
+  <rect id="background" width="1254" height="1254" fill="#F9F3EE"/>
+
+  <g id="monogram">
+    <!-- The left upright extends to the baseline and has a sloped upper edge. -->
+    <path id="left-upright" fill="#572A89"
+          d="M 284 368 L 479 243 L 480 1011 L 284 1011 Z"/>
+
+    <!-- The right upright terminates in an angled notch. Its hidden lower-left
+         portion is covered by the lavender return drawn later. -->
+    <path id="right-upright" fill="#572A89"
+          d="M 770 366 L 969 241 L 970 744 L 880 649 L 770 769 Z"/>
+
+    <!-- Lavender fold: joins the front crossbar to the lower-right notch;
+         drawn first so the dark crossbar sits cleanly on top. -->
+    <path id="fold-return" fill="#AE93D7"
+          d="M 881 535 L 881 649 L 770 769 L 770 706 L 709 706 Z"/>
+
+    <!-- Dark parallelogram: the central folded ribbon joining both uprights.
+         Shared endpoints with the return make the diagonal seam continuous. -->
+    <path id="crossbar" fill="#3A1A59"
+          d="M 479 535 L 881 535 L 709 706 L 292 706 Z"/>
+
+    <!-- Three separate triangles create the lower-right stepped silhouette.
+         The clear gaps and slight increase in width are part of the reference. -->
+    <g id="ascending-triangles" fill="#572A89">
+      <path id="triangle-top" d="M 877 694 L 961 787 L 793 787 Z"/>
+      <path id="triangle-middle" d="M 877 799 L 962 896 L 791 896 Z"/>
+      <path id="triangle-bottom" d="M 877 908 L 968 1012 L 784 1012 Z"/>
+    </g>
+  </g>
+</svg>
