@@ -7,7 +7,8 @@ maintainer-approved contribution and decision-making process.
 ## Scope and confidentiality
 
 - This is the public organization profile and community-health repository,
-  not an application or a source of repository-specific technical guidance.
+  not an application. Only high-level ecosystem boundaries belong here; detailed
+  implementation guidance belongs in the individual repositories.
 - Keep the organization profile in `profile/README.md` and default community
   documents and templates in their existing locations.
 - Assume every commit, branch, issue and pull request here is public. Never
@@ -15,6 +16,34 @@ maintainer-approved contribution and decision-making process.
   unpublished results, private infrastructure details or commercial discussions.
 - Do not infer a license or permission to disclose information from access to
   a repository. Preserve the stated licensing and access policy.
+
+## Ecosystem architecture and dependency boundary
+
+HAIL is the authoritative acquisition, storage, canonical identity, provenance,
+and versioned data API layer. HAIL Local and HAIL Observatory are two
+independent applications and peers: Local is an institutional analysis and
+reporting toolkit; Observatory is an independently operated research
+intelligence web application.
+
+- Both applications integrate directly with HAIL through its documented,
+  versioned API and HAIL-issued immutable export contracts. A published export
+  may be downloaded and replayed offline with independent identity and checksum
+  pins; it is not an application-to-application handoff.
+- There must be no cross-repository code dependencies among the three
+  applications: no sibling checkout, source import, shared application package,
+  submodule, vendored sibling implementation, build/CI dependency, or runtime
+  dependency. Ordinary third-party libraries are unaffected.
+- Local and Observatory must never consume each other's APIs, caches,
+  analysis outputs, generated artifacts, or test fixtures. Each owns its own
+  client, analysis, cache, tests, configuration, and release lifecycle.
+- Where both need a common data surface or canonical metric definition, propose
+  a versioned API or data-contract change in HAIL, not a dependency between
+  applications. Independently implement application-specific calculations;
+  independently test against HAIL's published schemas or synthetic HAIL
+  responses. Do not couple deployments or require either sibling to run.
+- Review architecture against these boundaries before approving changes.
+  Cross-repository coordination of documented contracts is allowed; copying
+  or importing application implementations is not.
 
 ## Changes and verification
 
