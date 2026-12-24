@@ -22,8 +22,9 @@ maintainer-approved contribution and decision-making process.
 HAIL is the authoritative acquisition, storage, canonical identity, provenance,
 and versioned data API layer. HAIL Local and HAIL Observatory are two
 independent applications and peers: Local is an institutional analysis and
-reporting toolkit; Observatory is an independently operated research
-intelligence web application.
+reporting toolkit; Observatory is an independently operated headless
+research-analytics service with its own analytical API. The dashboard is one
+consumer of that service, not the service itself.
 
 - Both applications integrate directly with HAIL through its documented,
   versioned API and HAIL-issued immutable export contracts. A published export
